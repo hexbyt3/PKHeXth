@@ -373,7 +373,7 @@ public static class EncounterServerDate
         {0105, new(2026, 10, 31, 2028, 02, 01)}, // PokéCenter Audino Birthday Gift (Extension)
         {1616, new(2026, 11, 05, 2027, 02, 26, +1)}, // Poké Ball Pattern Vivillon, Vivillon Challenge reward
         {1613, new(2026, 11, 11, 2027, 01, 08, +1)}, // Shiny Xerneas (CELEBRATE30TH), 11/12/2026 to 01/07/2027
-      //{  -1, new(2026, 12, 10, 2027, 02, 04)}, // Shiny Yveltal
+        {1614, new(2026, 12, 09, 2027, 02, 05, +1)}, // Shiny Yveltal (ENJ0YH0L1DAYS), 12/10/2026 to 02/04/2027
 
         {0603, new(2026, 08, 28)}, // WCS 2026 Greninja
 

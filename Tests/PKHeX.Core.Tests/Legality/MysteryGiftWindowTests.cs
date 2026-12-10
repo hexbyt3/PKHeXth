@@ -45,6 +45,7 @@ public class MysteryGiftWindowTests
     [InlineData(0105, 2026, 10, 31, 2028, 02, 01)] // PokéCenter Audino
     [InlineData(1616, 2026, 11, 05, 2027, 02, 26)] // Poké Ball Pattern Vivillon
     [InlineData(1613, 2026, 11, 11, 2027, 01, 08)] // Shiny Xerneas
+    [InlineData(1614, 2026, 12, 09, 2027, 02, 05)] // Shiny Yveltal
     public void WA9GiftIsLegalOnlyInsideWindow(int cardID, int y0, int m0, int d0, int y1, int m1, int d1)
     {
         var card = EncounterEvent.MGDB_G9A.First(z => z.CardID == cardID);
@@ -61,11 +62,14 @@ public class MysteryGiftWindowTests
     }
 
     // PID type 2 means "always shiny": the game rolls the PID until it is shiny, so a real one can be
-    // star or square (a dumped 11/13/2026 copy is square). Only a non-shiny PID is wrong.
-    [Fact]
-    public void WA9ShinyXerneasIsAnyShiny()
+    // star or square (a dumped 11/13/2026 Xerneas is square). Only a non-shiny PID is wrong.
+    // Yveltal's card has the same layout and PID type as Xerneas'.
+    [Theory]
+    [InlineData(1613)] // Shiny Xerneas
+    [InlineData(1614)] // Shiny Yveltal
+    public void WA9AlwaysShinyGiftIsAnyShiny(int cardID)
     {
-        var card = EncounterEvent.MGDB_G9A.First(z => z.CardID == 1613);
+        var card = EncounterEvent.MGDB_G9A.First(z => z.CardID == cardID);
         card.Shiny.Should().Be(Shiny.Always);
         var tr = new SimpleTrainerInfo(GameVersion.ZA) { Language = (byte)LanguageID.English };
         var pk = card.ConvertToPKM(tr);
